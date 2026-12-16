@@ -56,6 +56,17 @@ For example, a message might ask a student to sign in immediately to avoid losin
 
 ## Languages in the project
 
+**Source breakdown** · Snapshot of tracked application code by file size
+
+| Language | Bytes | Share |
+| --- | ---: | ---: |
+| Python | 122,829 | 55.1% |
+| JavaScript | 59,108 | 26.5% |
+| CSS | 28,202 | 12.7% |
+| HTML | 12,586 | 5.7% |
+
+JSX counts toward JavaScript. SQL queries are embedded in Python and share its byte count. This snapshot excludes configuration, dependencies, documentation and generated builds. GitHub calculates its sidebar separately.
+
 | Language | What the team built | Start reading |
 | --- | --- | --- |
 | Python | Email parsing, Flask routes, local AI integration and PDF generation | [Analysis engine](backend/engine.py) |
