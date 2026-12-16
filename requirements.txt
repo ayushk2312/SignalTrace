@@ -1,0 +1,8 @@
+flask
+python-dotenv>=1
+flask-limiter
+gunicorn
+psycopg[binary]
+redis>=5
+tldextract
+fpdf2

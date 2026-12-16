@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+forensics.db
+forensics.db-shm
+forensics.db-wal
+data/
+node_modules/
+frontend/node_modules/
+frontend/web/build/
+.DS_Store
