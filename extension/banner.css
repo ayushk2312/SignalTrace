@@ -1,0 +1,25 @@
+#pg-banner {
+  font-family: Arial, Helvetica, sans-serif;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0 12px 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+}
+#pg-banner.pg-high { background: #c0392b; }
+#pg-banner.pg-medium { background: #d68910; }
+#pg-banner.pg-low { background: #1e8449; }
+#pg-banner.pg-wait { background: #566573; }
+#pg-banner .pg-title { font-weight: 700; font-size: 15px; }
+#pg-banner ul { margin: 6px 0 4px 18px; padding: 0; }
+#pg-banner button {
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 4px;
+  padding: 3px 10px;
+  cursor: pointer;
+  margin-top: 4px;
+}
