@@ -1,8 +1,22 @@
+<div align="center">
+
 # SignalTrace
 
-**AI-assisted email threat detection and forensic investigation**
+**Email threat detection and forensic investigation**
 
-[Overview](#project-overview) · [Setup](#run-on-macos) · [Extension](#connect-the-browser-extension) · [Scoring](#understand-the-verdict) · [Demo](#present-a-case) · [Code](#where-the-code-lives)
+Review an email in Gmail or Outlook, trace the warning signs and export a case report.
+
+![Python](https://img.shields.io/badge/Python-28567B?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square)
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square)
+![CSS](https://img.shields.io/badge/CSS-3156AD?style=flat-square)
+![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square)
+
+[Overview](#project-overview) · [Languages](#languages-in-the-project) · [Setup](#run-on-macos) · [Browser extension](#connect-the-browser-extension) · [Case study](#present-a-case) · [Source map](#where-the-code-lives)
+
+</div>
+
+---
 
 ## What is email authentication?
 
@@ -39,6 +53,16 @@ For example, a message might ask a student to sign in immediately to avoid losin
 3. **Review context.** The local Qwen model receives selected message details and forensic observations through Ollama. It returns an estimate, summary, reasons and suggested actions.
 4. **Assign a risk level.** The scoring module combines the model estimate and rule score. The two inputs can overlap because the model sees forensic observations.
 5. **Save and review.** PostgreSQL stores the case for the signed-in account. An analyst can inspect findings, record notes, update the status and export a PDF or evidence JSON.
+
+## Languages in the project
+
+| Language | What the team built | Start reading |
+| --- | --- | --- |
+| Python | Email parsing, Flask routes, local AI integration and PDF generation | [Analysis engine](backend/engine.py) |
+| JavaScript and JSX | React views, scan controls and browser messaging | [Dashboard](frontend/src/App.jsx) · [Extension](extension/content.js) |
+| HTML | Browser popup and page structure | [Popup](extension/popup.html) |
+| CSS | Responsive layouts, dark mode and in-mail warnings | [Dashboard styles](frontend/src/app.css) · [Banner](extension/banner.css) |
+| SQL | PostgreSQL tables and queries embedded in Python | [Database operations](database/db.py) |
 
 ### Tools and technologies
 
@@ -153,6 +177,38 @@ Press **Control+C** in the running Terminal to stop. Keep the data folder and it
 
 The extension key permits analysis submission. Revoke unused keys under **Settings**. Disconnecting the popup clears its local connection. The local address works on the computer running SignalTrace.
 
+### How the extension works
+
+```mermaid
+sequenceDiagram
+    actor Analyst
+    participant Mail as Gmail or Outlook
+    participant Ext as Extension
+    participant API as SignalTrace server
+    participant AI as Local Ollama
+    participant DB as PostgreSQL
+    Mail->>Ext: Open message becomes visible
+    Ext-->>Analyst: Show scan button
+    Analyst->>Ext: Click Scan this email
+    Ext->>API: Submit visible fields using the extension key
+    API->>API: Check sender, links and wording
+    API->>AI: Request a contextual assessment
+    AI-->>API: Return estimate and reasons
+    API->>DB: Save combined result
+    API-->>Ext: Return case ID and findings
+    Ext-->>Analyst: Show verdict and link to investigation
+```
+
+| Extension file | What happens inside |
+| --- | --- |
+| [manifest.json](extension/manifest.json) | Declares the supported mail sites, storage access, background worker and popup. |
+| [content.js](extension/content.js) | Finds the open message and prepares visible fields locally. It submits them only after the user clicks **Scan this email**. |
+| [banner.css](extension/banner.css) | Styles the scan button, progress message and result inside the mailbox. |
+| [background.js](extension/background.js) | Sends the request to the server and stores a summary of the latest result in the browser. |
+| [popup.html](extension/popup.html) and [popup.js](extension/popup.js) | Validate the connection, manage the key and open the latest saved investigation. |
+
+**What leaves the mailbox?** The extension submits the displayed sender, subject, up to 20,000 characters of visible message text and up to 40 extracted links. The server checks up to 30 distinct URLs. For original headers or attachment evidence, use the .eml upload.
+
 ## Understand the verdict
 
 | Assessment | Weight | Meaning |
@@ -173,6 +229,26 @@ SignalTrace gives slightly more weight to explicit findings so analysts can trac
 A score of 65 does not mean a 65% probability of fraud. A large difference between the AI and final scores calls for closer review. For instance, a model may mention a contract attachment even when the extension supplied only visible text. Treat the attachment claim as unverified.
 
 ## Present a case
+
+### Case study — an urgent sign-in request
+
+An email with an attendance-related subject asked the reader to verify an account within 24 hours. The question for the analyst was whether to follow the sign-in link. This summary omits the sender address and live destination.
+
+| Evidence in the saved scan | Why it matters | What to verify |
+| --- | --- | --- |
+| A lookalike domain used the digit 1 in place of a letter | A familiar-looking address can lead to a different site. | Compare the registered domain with the official service. |
+| “Verify your account” and “login” | The request could lead to credential collection. | Check the official app for the same alert. |
+| “Immediately” and “within 24 hours” | Time pressure discourages verification. | Confirm the deadline independently. |
+| “Suspended” | Fear of losing access can encourage a rushed decision. | Check account status through a known channel. |
+| “Dear customer” | A generic greeting offers little identity evidence. | Treat it as a weak clue alongside the other findings. |
+
+**Recorded outcome** · AI 70/100 · Forensic rules 60/100 · Saved verdict **64/100, Suspicious**.
+
+The original version rounded 64.5 to the nearest even number. The current version rounds the same inputs to **65/100**. Both fall in the suspicious band. The suspected pattern was credential phishing. The scan had no original authentication headers, so sender identity remained unverified.
+
+**Recommended response** — Leave the link unopened, check the account through the official app and document the result. This case illustrates the review process. Measuring detection accuracy requires independently labelled examples.
+
+### Live demonstration with a fictional message
 
 1. Open **Analyze email → Paste details**. Use this fictional message with a reserved example domain.
 

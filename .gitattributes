@@ -1,0 +1,10 @@
+# Include hand-written web and extension code in GitHub Linguist statistics.
+frontend/src/*.jsx linguist-language=JavaScript linguist-detectable linguist-generated=false
+frontend/src/*.css linguist-detectable linguist-generated=false
+frontend/index.html linguist-detectable
+frontend/web/*.html linguist-detectable linguist-generated=false
+frontend/public/*.js linguist-detectable
+frontend/*.js linguist-detectable
+extension/*.js linguist-detectable linguist-generated=false
+extension/*.css linguist-detectable linguist-generated=false
+extension/*.html linguist-detectable linguist-generated=false
