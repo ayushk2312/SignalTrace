@@ -1,6 +1,5 @@
-# Identify application source for GitHub Linguist.
-*.py linguist-language=Python linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
-*.js linguist-language=JavaScript linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
-*.jsx linguist-language=JavaScript linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
-*.css linguist-language=CSS linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
-*.html linguist-language=HTML linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
+# Count hand-written dashboard and extension source in GitHub Linguist.
+*.js linguist-language=JavaScript linguist-detectable -linguist-vendored -linguist-generated -linguist-documentation
+*.jsx linguist-language=JavaScript linguist-detectable -linguist-vendored -linguist-generated -linguist-documentation
+*.html linguist-language=HTML linguist-detectable -linguist-vendored -linguist-generated -linguist-documentation
+*.css linguist-language=CSS linguist-detectable -linguist-vendored -linguist-generated -linguist-documentation

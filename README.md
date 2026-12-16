@@ -56,17 +56,6 @@ For example, a message might ask a student to sign in immediately to avoid losin
 
 ## Languages in the project
 
-**Source breakdown** · Snapshot of tracked application code by file size
-
-| Language | Bytes | Share |
-| --- | ---: | ---: |
-| Python | 122,829 | 55.1% |
-| JavaScript | 59,108 | 26.5% |
-| CSS | 28,202 | 12.7% |
-| HTML | 12,586 | 5.7% |
-
-JSX counts toward JavaScript. SQL queries are embedded in Python and share its byte count. This snapshot excludes configuration, dependencies, documentation and generated builds. GitHub calculates its sidebar separately.
-
 | Language | What the team built | Start reading |
 | --- | --- | --- |
 | Python | Email parsing, Flask routes, local AI integration and PDF generation | [Analysis engine](backend/engine.py) |
@@ -198,6 +187,10 @@ sequenceDiagram
     participant API as SignalTrace server
     participant AI as Local Ollama
     participant DB as PostgreSQL
+    Analyst->>Ext: Enter website address and extension key
+    Ext->>API: Validate key
+    API-->>Ext: Confirm account
+    Analyst->>Mail: Open the demonstration email
     Mail->>Ext: Open message becomes visible
     Ext-->>Analyst: Show scan button
     Analyst->>Ext: Click Scan this email
@@ -208,6 +201,8 @@ sequenceDiagram
     API->>DB: Save combined result
     API-->>Ext: Return case ID and findings
     Ext-->>Analyst: Show verdict and link to investigation
+    Analyst->>API: Open the case and request the forensic report
+    API-->>Analyst: Download PDF
 ```
 
 | Extension file | What happens inside |
@@ -259,23 +254,31 @@ The original version rounded 64.5 to the nearest even number. The current versio
 
 **Recommended response** — Leave the link unopened, check the account through the official app and document the result. This case illustrates the review process. Measuring detection accuracy requires independently labelled examples.
 
-### Live demonstration with a fictional message
+### Live demonstration with the browser extension
 
-1. Open **Analyze email → Paste details**. Use this fictional message with a reserved example domain.
+**1. Connect the extension first**
 
-   ```text
-   From: Campus Help Desk <support@example.org>
-   Subject: Mailbox access reminder
+Sign in to SignalTrace. Open **Downloads** and follow the [installation guide](#connect-the-browser-extension). Copy the website address and create an extension key. Click the pinned SignalTrace icon, paste both values into the popup and select **Connect**. Wait for **Connected as** and check the account. Keep the key off the presentation screen.
 
-   Dear customer, verify your account immediately.
-   Your mailbox will be suspended within 24 hours.
-   Sign in at https://portal.example.org/verify
-   ```
+**2. Open the message in Gmail or Outlook**
 
-2. Enter the sender, subject and body separately. Confirm local processing and run the analysis.
-3. Explain which phrases triggered the rules. Show how a time limit and a suspension warning can pressure a reader. The exact model output may vary.
-4. Show the **data coverage** panel. Explain why pasted text cannot establish SPF, DKIM or DMARC results.
-5. Open the saved investigation, record a review note and download the forensic PDF. Compare it with an authorised original .eml file if available.
+Refresh the mailbox and open a fictional message prepared in advance. For example, use a message with the subject *Mailbox access reminder* and the text below.
+
+> Dear customer, please verify your account immediately. Your mailbox will be suspended within 24 hours.
+
+Look for the **SignalTrace is ready** banner inside the message. Opening the email alone does not submit it for analysis.
+
+**3. Run the scan**
+
+Click **Scan this email** in the banner. After processing, the banner shows the result and case ID. Click the pinned extension icon to see the latest scan summary, including the AI and forensic scores.
+
+**4. Investigate the result**
+
+Select **Open case investigation** in the popup or **Open forensic dashboard** in the message banner. Confirm the subject and case ID. Expand a finding to show the matched wording, why it matters and what to verify next. For example, “within 24 hours” creates time pressure. That phrase alone cannot establish fraud.
+
+**5. Compile and download the forensic report**
+
+Enter analyst notes and select **Save review notes**. Click **Download forensic report** to generate the PDF from the saved case. Show the verdict, supporting evidence and coverage limits. The extension uses visible message fields, so the example cannot establish sender authentication.
 
 ## Evidence, privacy and limitations
 
